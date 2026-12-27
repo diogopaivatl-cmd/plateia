@@ -39,6 +39,11 @@ export default async function PainelLayout({ children }: LayoutProps<"/painel">)
                 <Link href="/painel/pessoas" className="text-stone-600 hover:text-stone-900">
                   Pessoas
                 </Link>
+                {conta.papel !== "leitor" ? (
+                  <Link href="/painel/convidar" className="text-stone-600 hover:text-stone-900">
+                    Convidar
+                  </Link>
+                ) : null}
                 <Link href="/painel/importar" className="text-stone-600 hover:text-stone-900">
                   Importar
                 </Link>

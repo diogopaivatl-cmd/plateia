@@ -24,6 +24,28 @@ function Cartao({ titulo, children, className = "" }: { titulo: string; children
   );
 }
 
+// Os comandos do dia a dia, sempre à vista.
+function Acoes() {
+  const acoes = [
+    { href: "/painel/pessoas/novo", titulo: "Novo contato", texto: "Você cadastra a pessoa" },
+    { href: "/painel/convidar", titulo: "Mandar link de cadastro", texto: "A própria pessoa preenche" },
+  ];
+  return (
+    <section className="mt-6 grid gap-3 sm:grid-cols-2" aria-label="O que você quer fazer agora">
+      {acoes.map((a) => (
+        <Link
+          key={a.href}
+          href={a.href}
+          className="rounded-3xl bg-[var(--cor-primaria)] px-6 py-5 text-left text-white shadow-sm transition hover:opacity-90"
+        >
+          <span className="block text-lg font-semibold">{a.titulo}</span>
+          <span className="block text-sm">{a.texto}</span>
+        </Link>
+      ))}
+    </section>
+  );
+}
+
 export function PainelView({
   r,
   papel,
@@ -60,6 +82,7 @@ export function PainelView({
             Importar planilha
           </Link>
         </section>
+        {papel !== "leitor" ? <Acoes /> : null}
       </main>
     );
   }
@@ -112,6 +135,8 @@ export function PainelView({
           ))}
         </ul>
       </section>
+
+      {papel !== "leitor" ? <Acoes /> : null}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-5">
         {/* Temas */}

@@ -15,15 +15,16 @@ const PERFIS: Record<string, string> = {
 type Linha = {
   id: string;
   nome: string | null;
-  email: string;
+  email: string | null;
+  telefone: string | null;
   perfil: string;
   created_at: string;
   participacoes: { count: number }[];
   pessoa_tags: { tags: { nome: string } | null }[];
 };
 
-function iniciais(nome: string | null, email: string) {
-  const base = (nome || email).trim();
+function iniciais(nome: string | null, email: string | null) {
+  const base = (nome || email || "?").trim();
   const partes = base.split(/[\s@._-]+/).filter(Boolean);
   return ((partes[0]?.[0] ?? "") + (partes.length > 1 ? partes[partes.length - 1][0] : "")).toUpperCase();
 }
@@ -32,13 +33,14 @@ export default async function PessoasPage({ searchParams }: PageProps<"/painel/p
   const { supabase, conta } = await getContaAtual();
   if (!conta) redirect("/painel");
 
+  const podeEditar = conta.papel !== "leitor";
   const params = await searchParams;
   const busca = String(params.q ?? "").trim().slice(0, 80);
   const pagina = Math.max(1, Number(params.pagina) || 1);
 
   let consulta = supabase
     .from("pessoas")
-    .select("id, nome, email, perfil, created_at, participacoes(count), pessoa_tags(tags(nome))", {
+    .select("id, nome, email, telefone, perfil, created_at, participacoes(count), pessoa_tags(tags(nome))", {
       count: "exact",
     })
     .eq("conta_id", conta.id)
@@ -47,7 +49,7 @@ export default async function PessoasPage({ searchParams }: PageProps<"/painel/p
 
   if (busca) {
     const termo = busca.replace(/[%_,()]/g, " ");
-    consulta = consulta.or(`nome.ilike.%${termo}%,email.ilike.%${termo}%`);
+    consulta = consulta.or(`nome.ilike.%${termo}%,email.ilike.%${termo}%,telefone.ilike.%${termo}%`);
   }
 
   const { data, count } = await consulta;
@@ -74,23 +76,33 @@ export default async function PessoasPage({ searchParams }: PageProps<"/painel/p
               : `${total.toLocaleString("pt-BR")} ${total === 1 ? "pessoa" : "pessoas"} na sua base`}
           </p>
         </div>
-        <Link
-          href="/painel/importar"
-          className="rounded-full bg-[var(--cor-primaria)] px-6 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-        >
-          Importar planilha
-        </Link>
+        {podeEditar ? (
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold">
+            <Link href="/painel/importar" className="text-[var(--cor-primaria)] hover:underline">
+              Importar planilha
+            </Link>
+            <Link href="/painel/convidar" className="text-[var(--cor-primaria)] hover:underline">
+              Mandar link
+            </Link>
+            <Link
+              href="/painel/pessoas/novo"
+              className="rounded-full bg-[var(--cor-primaria)] px-6 py-2.5 text-white transition hover:opacity-90"
+            >
+              Novo contato
+            </Link>
+          </div>
+        ) : null}
       </div>
 
       <form className="mt-8" role="search">
         <label className="sr-only" htmlFor="busca">
-          Buscar por nome ou e-mail
+          Buscar por nome, e-mail ou WhatsApp
         </label>
         <input
           id="busca"
           name="q"
           defaultValue={busca}
-          placeholder="Buscar por nome ou e-mail"
+          placeholder="Buscar por nome, e-mail ou WhatsApp"
           className="w-full rounded-2xl border border-stone-200 bg-white px-5 py-3.5 text-base shadow-sm outline-none focus:border-[var(--cor-primaria)] focus:ring-2 focus:ring-[var(--cor-primaria)]/20"
         />
       </form>
@@ -100,7 +112,7 @@ export default async function PessoasPage({ searchParams }: PageProps<"/painel/p
           {busca ? (
             <>
               <p className="text-lg font-semibold">Ninguém encontrado</p>
-              <p className="mt-2 text-stone-600">Tente outra parte do nome ou do e-mail.</p>
+              <p className="mt-2 text-stone-600">Tente outra parte do nome, do e-mail ou do WhatsApp.</p>
               <Link href="/painel/pessoas" className="mt-6 inline-block font-semibold text-[var(--cor-primaria)] hover:underline">
                 Limpar busca
               </Link>
@@ -147,7 +159,7 @@ export default async function PessoasPage({ searchParams }: PageProps<"/painel/p
                         </span>
                         <span className="min-w-0">
                           <span className="block truncate font-semibold">{p.nome || "Sem nome"}</span>
-                          <span className="block truncate text-stone-500">{p.email}</span>
+                          <span className="block truncate text-stone-500">{p.email || p.telefone || "Sem contato"}</span>
                         </span>
                       </div>
                     </td>
