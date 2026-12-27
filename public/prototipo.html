@@ -8,74 +8,83 @@
 <!-- Protótipo para a cliente piloto comentar. Nada aqui é salvo nem enviado; todos os dados são fictícios. -->
 <style>
 @font-face{font-family:Geist;src:url(/prototipo-arquivos/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--pri:#0074E5;--sec:#562F82;--des:#FF7350;--apo:#F7C64F;--fun:#FFF7EE;--txt:#3b3246;--sua:#6a5d78;--lin:#e6dbee}
-*{box-sizing:border-box;margin:0}
-body{font:17px/1.45 Geist,system-ui,sans-serif;background:var(--fun);color:var(--txt);padding-bottom:40px}
-.faixa{background:var(--apo);color:#3d2360;text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
-main{max-width:520px;margin:0 auto;padding:22px 18px}
+/* Mesma linguagem do painel real (src/components/painel/painel-view.tsx) */
+:root{--pri:#0074E5;--sec:#562F82;--des:#FF7350;--apo:#F7C64F;--fun:#FFF7EE;--trilho:#F7C64F4d;--txt:#1c1917;--sua:#57534e;--lin:#f0efee}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:16px/1.5 Geist,system-ui,sans-serif;background:var(--fun);color:var(--txt)}
+a,button{font:inherit;color:inherit}a{text-decoration:none}
+:focus-visible{outline:3px solid var(--des);outline-offset:2px}h1:focus-visible,h2:focus-visible{outline:none}
+.topo{background:#fff;border-bottom:1px solid #0000001a}
+.topo>div{max-width:1024px;margin:auto;padding:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.marca{font-size:18px;font-weight:700;color:var(--pri)}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--sua)}nav a{padding:4px 0}nav a[aria-current]{color:var(--sec);font-weight:600}
+main{max-width:1024px;margin:auto;padding:24px 16px 32px}
 section{display:none}section.on{display:block}
-h1{font-size:32px;line-height:1.1;letter-spacing:-.025em;color:var(--sec);text-wrap:balance;outline:none}
-h2{font-size:20px;letter-spacing:-.01em;color:var(--sec);margin:28px 0 10px}
-.sub{margin-top:8px;color:var(--sua)}
-a,button{font:inherit;color:inherit}
-.volta{display:inline-block;padding:6px 0 14px;color:var(--sec);font-weight:600;text-decoration:none;font-size:16px}
-.cx{background:#fff;border-radius:20px;padding:20px;box-shadow:0 1px 3px #562f8218}
-.ir{display:flex;gap:16px;align-items:center;text-decoration:none;margin-top:12px}
-.ir b{display:block;color:var(--sec);font-size:19px}.ir span span{color:var(--sua);font-size:16px}
-.ir i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff}
-.ir svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn{display:block;width:100%;border:0;border-radius:99px;background:var(--pri);color:#fff;font-weight:700;font-size:18px;padding:15px 20px;text-align:center;text-decoration:none;cursor:pointer;margin-top:14px}
-.btn.b2{background:#fff;color:var(--sec);box-shadow:inset 0 0 0 1.5px #cdbfdc}
-:focus-visible{outline:3px solid var(--des);outline-offset:2px}
-label.c{display:block;font-weight:600;font-size:16px;color:var(--sec);margin-top:16px}
-input:not([type=checkbox]),textarea,select{display:block;width:100%;font:inherit;font-weight:400;color:var(--txt);background:#fff;border:1.5px solid #cdbfdc;border-radius:13px;padding:12px 14px;margin-top:6px}
-textarea{min-height:92px;resize:vertical}
-fieldset{border:0;padding:0;margin-top:18px}legend{font-weight:600;font-size:16px;color:var(--sec);padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
-.chip{border:1.5px solid #cdbfdc;background:#fff;border-radius:99px;padding:9px 15px;font-size:16px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--sec);border-color:var(--sec);color:#fff;font-weight:600}
-.ok{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:16px;cursor:pointer}
-.ok input{width:24px;height:24px;flex:none;accent-color:var(--pri)}
-.erro{color:#b3261e;font-size:15px;margin-top:10px}
-.link{background:var(--fun);border-radius:12px;padding:13px 14px;font-weight:600;color:var(--sec);overflow-wrap:anywhere;font-size:16px}
-.qr{width:180px;margin:20px auto 6px}.qr svg{display:block;width:100%}
-.abas{display:flex;gap:6px;background:#fff;border-radius:99px;padding:5px;margin-top:20px}
-.abas button{flex:1;border:0;background:none;border-radius:99px;padding:10px 4px;font-size:16px;cursor:pointer}
-.abas [aria-selected=true]{background:var(--sec);color:#fff;font-weight:600}
-.passo{display:flex;gap:14px;position:relative;padding-bottom:22px}
-.passo:not(:last-child):before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--lin)}
-.passo i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font:700 15px Geist,sans-serif}
-.passo.hj i{background:var(--des)}.passo.dp i{background:#fff;box-shadow:inset 0 0 0 2px #cdbfdc}
-.passo b,.mat b{display:block;color:var(--sec)}.passo small,.mat small{font-size:15px;color:var(--sua)}
-.mat{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--lin)}.mat:first-child{border:0;padding-top:0}
-.mat button{border:0;background:var(--fun);color:var(--sec);font-weight:600;border-radius:99px;padding:9px 16px;font-size:15px;cursor:pointer;flex:none}
-.med{margin-top:16px}.med:first-child{margin-top:0}.med div:first-child{display:flex;justify-content:space-between;font-weight:600;color:var(--sec)}
-.bar{height:10px;border-radius:9px;background:var(--lin);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--pri)}
-.fala{border-radius:16px;background:var(--sec);color:#fff;padding:18px 20px;margin-top:14px}.fala small{display:block;margin-top:8px;color:#e4d7f0;font-size:15px}
-#aviso{position:fixed;left:16px;right:16px;bottom:18px;max-width:488px;margin:auto;background:#2c1a44;color:#fff;border-radius:14px;padding:14px 18px;font-size:16px;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none}
-#aviso.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){#aviso{transition:none}}
+.grade{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+.col{display:flex;flex-direction:column;gap:24px;min-width:0}
+.cx{background:#fff;border-radius:24px;padding:24px;box-shadow:0 1px 2px #0000000d,0 0 0 1px #0000000d;min-width:0}
+.hero{background:linear-gradient(#F7C64F73,#fff);border-radius:32px;padding:32px 16px 24px;text-align:center;box-shadow:0 1px 2px #0000000d,0 0 0 1px #0000000d;overflow:hidden}
+.olho{font-size:14px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#0062c2}
+h1{font-size:26px;line-height:1.2;letter-spacing:-.025em;font-weight:700;color:var(--sec);text-wrap:balance;max-width:660px;margin:8px auto 0;outline:none}
+.hero p.sub{max-width:520px;margin:8px auto 0;text-wrap:balance}
+.sub{color:var(--sua)}
+h2{font-size:18px;font-weight:600;color:var(--sec);line-height:1.35}h2+.sub{font-size:14px;margin-top:2px}
+.lua{max-width:720px;margin:22px auto 0;color:var(--sec)}.lua svg{display:block;width:100%}
+.lua circle{transform-box:fill-box;transform-origin:center;animation:entra .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes entra{from{opacity:0;transform:scale(.3)}}
+.leg{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:20px;font-size:14px;color:#44403c}.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.num{font-size:36px;line-height:1.1;font-weight:700;color:var(--pri)}.num span{font-size:16px;font-weight:500;color:#6b6560;margin-left:8px}
+.btn{display:block;width:100%;border:0;border-radius:99px;background:var(--pri);color:#fff;font-weight:600;font-size:16px;padding:13px 24px;text-align:center;cursor:pointer;margin-top:18px}.btn:hover{opacity:.9}
+.btn.b2{background:#fff;color:var(--sec);box-shadow:inset 0 0 0 1px #00000026;margin-top:10px}
+.mais{display:inline-block;margin-top:16px;font-size:14px;font-weight:600;color:var(--pri)}
+.cx.vai{display:block;transition:transform .15s}.cx.vai:hover{transform:translateY(-2px)}.vai .sub{font-size:15px;margin-top:4px}
+.mini{height:74px;margin-bottom:14px}.mini svg{height:100%}
+label.c{display:block;font-weight:500;font-size:14px;color:var(--sec);margin-top:16px}
+input:not([type=checkbox]),textarea,select{display:block;width:100%;font:16px Geist,sans-serif;color:var(--txt);background:#fff;border:1px solid #a8a29e;border-radius:12px;padding:12px 14px;margin-top:6px}
+textarea{min-height:84px;resize:vertical}::placeholder{color:#78716c}
+fieldset{border:0;padding:0;margin-top:18px;min-width:0}legend{font-weight:500;font-size:14px;color:var(--sec);padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:0;background:var(--apo);color:var(--sec);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:500;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pri);color:#fff}
+.ok{display:flex;gap:12px;margin-top:18px;font-size:15px;cursor:pointer}.ok input{width:22px;height:22px;flex:none;accent-color:var(--pri)}
+.erro{color:#b3261e;font-size:14px;margin-top:12px}
+.link{background:var(--trilho);border-radius:14px;padding:13px 16px;font-weight:600;color:var(--sec);overflow-wrap:anywhere;margin-top:16px}
+.qr{width:168px;margin:0 auto 12px}.qr svg{display:block;width:100%}
+.bl{margin-top:16px}.bl div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:500;color:var(--sec)}.bl div span:last-child{color:var(--sua);font-weight:400}
+.bar{height:10px;border-radius:9px;background:var(--trilho);margin-top:6px}.bar i{display:block;height:100%;border-radius:9px;background:var(--pri)}.bar.d i{background:var(--des)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--lin)}.li:first-child{border:0}
+.li b{display:block;font-weight:500;color:var(--sec);overflow-wrap:anywhere}.li small{font-size:14px;color:var(--sua)}
+.li button{border:0;background:var(--trilho);color:var(--sec);font-weight:600;border-radius:99px;padding:8px 16px;font-size:14px;cursor:pointer;flex:none}
+.li>i{flex:none;font:600 14px Geist,sans-serif;color:var(--sua)}.li>i.a{color:#0062c2}
+.roxo{background:var(--sec);color:#fff;border-radius:24px;padding:24px;margin-top:24px}.roxo .olho{color:#ffffffb3;font-size:12px}.roxo h2{color:#fff;font-size:20px;margin-top:4px}.roxo p.t{margin-top:10px;color:#ffffffe6;max-width:640px}
+.roxo .btn{background:#fff;color:var(--sec);display:inline-block;width:auto}
+footer{text-align:center;font-size:13px;color:#6b6560;padding:0 16px 32px}
+.meio{max-width:560px;margin:24px auto 0}
+#aviso{position:fixed;left:16px;right:16px;bottom:18px;max-width:460px;margin:auto;background:#1c1917;color:#fff;border-radius:16px;padding:14px 18px;font-size:15px;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none}#aviso.on{opacity:1;transform:none}
+@media(min-width:800px){main{padding:40px 24px}.topo>div{padding:16px 24px}.hero{padding:40px 40px 28px}h1{font-size:36px;line-height:1.12}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}.roxo{padding:32px}}
+@media(prefers-reduced-motion:reduce){.lua circle{animation:none}#aviso,.cx.vai{transition:none}}
 </style>
 </head>
 <body>
-<div class="faixa">Protótipo: pessoas fictícias, nada é salvo</div>
+<header class="topo"><div><a class="marca" href="#inicio">Presença Plena</a>
+<nav aria-label="Telas do protótipo"><a href="#inicio">Início</a><a href="#novo">Contato</a><a href="#link">Link</a><a href="#cliente">Cliente</a><a href="#opiniao">Opinião</a></nav></div></header>
 <main>
 <section id="inicio">
-  <h1 tabindex="-1">Fernanda, o que vem a seguir na sua Plateia</h1>
-  <p class="sub">Toque em tudo e veja se combina com a sua rotina.</p>
-  <h2>Para trazer gente nova</h2>
-  <a class="cx ir" href="#novo"><i style="background:var(--pri)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6s7 2 7 6M19 6v6M16 9h6"/></svg></i><span><b>Novo contato</b><span>Você cadastra alguém em segundos.</span></span></a>
-  <a class="cx ir" href="#link"><i style="background:var(--sec)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></i><span><b>Link de cadastro</b><span>A pessoa preenche e cai na sua base.</span></span></a>
-  <h2>Para cuidar de quem já é cliente</h2>
-  <a class="cx ir" href="#cliente"><i style="background:var(--des)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg></i><span><b>Área do Cliente</b><span>Materiais e evolução, só para quem você liberar.</span></span></a>
-  <a class="btn" href="#opiniao" style="margin-top:28px">Dizer o que achei</a>
+  <div class="hero"><p class="olho">Em breve</p><h1 tabindex="-1">Fernanda, sua plateia pode crescer todo dia</h1><p class="sub">Toque em cada parte e veja se combina com a sua rotina.</p>
+    <div class="lua" data-lua="64"></div>
+    <ul class="leg"><li><i style="background:var(--pri)"></i>Já estão na plateia</li><li><i style="background:var(--des)"></i>Chegaram pelo link</li><li><i style="background:var(--sec)"></i>São clientes</li></ul></div>
+  <div class="grade g3">
+    <a class="cx vai" href="#novo"><div class="mini" data-mini="1"></div><h2>Novo contato</h2><p class="sub">Conheceu alguém? Guarde o contato em segundos.</p><span class="mais">Experimentar</span></a>
+    <a class="cx vai" href="#link"><div class="mini" data-mini="2"></div><h2>Link de cadastro</h2><p class="sub">A pessoa preenche e já ocupa um lugar na sua base.</p><span class="mais">Experimentar</span></a>
+    <a class="cx vai" href="#cliente"><div class="mini" data-mini="3"></div><h2>Área do Cliente</h2><p class="sub">Materiais e evolução para quem faz curso ou mentoria.</p><span class="mais">Experimentar</span></a>
+  </div>
+  <div class="roxo"><p class="olho">Sua vez</p><h2>Isso ajuda no seu dia a dia?</h2><p class="t">Me conte o que faz sentido, o que falta e o que você usaria primeiro.</p><a class="btn" href="#opiniao">Dizer o que achei</a></div>
 </section>
 
 <section id="novo">
-  <a class="volta" href="#inicio">← Voltar</a>
-  <h1 tabindex="-1">Novo contato</h1>
-  <p class="sub">Basta o nome e um jeito de falar com a pessoa.</p>
-  <form id="fnovo" novalidate>
+  <div class="hero"><p class="olho">Novo contato</p><h1 tabindex="-1" id="tnovo">Tem um lugar esperando</h1><p class="sub">Basta o nome e um jeito de falar com a pessoa.</p><div class="lua" id="luanovo" style="max-width:520px"></div></div>
+  <div class="grade g2">
+    <div class="cx"><h2>Quem você conheceu?</h2><form id="fnovo" novalidate>
     <label class="c">Nome<input name="nome" autocomplete="off" placeholder="Marina Lopes"></label>
     <label class="c">WhatsApp<input name="zap" inputmode="tel" autocomplete="off" placeholder="(00) 00000-0000"></label>
     <label class="c">E-mail<input name="email" type="email" autocomplete="off" placeholder="nome@exemplo.com"></label>
@@ -84,31 +93,26 @@ fieldset{border:0;padding:0;margin-top:18px}legend{font-weight:600;font-size:16p
     <label class="ok"><input type="checkbox" name="news"><span>A pessoa autorizou receber a newsletter</span></label>
     <p class="erro" role="alert" hidden></p>
     <button class="btn">Salvar contato</button>
-  </form>
-  <div id="salvos" hidden><h2>Contatos que você incluiu</h2><div class="cx"></div></div>
+  </form></div>
+    <div class="cx"><h2>Chegaram há pouco</h2><div id="lista" style="margin-top:8px"><div class="li"><span><b>Marina Lopes</b><small>Instagram · Oratória</small></span></div><div class="li"><span><b>Rafael Nunes</b><small>Palestra · Feedback</small></span></div><div class="li"><span><b>Camila Prado</b><small>Indicação · CNV</small></span></div></div></div>
+  </div>
 </section>
 
 <section id="link">
-  <a class="volta" href="#inicio">← Voltar</a>
-  <h1 tabindex="-1">Link de cadastro</h1>
-  <p class="sub">Um link para cada lugar. Assim você sabe o que traz mais gente.</p>
-  <fieldset><legend>Onde você vai divulgar?</legend><div class="chips" data-um id="canais"><button type="button" class="chip" aria-pressed="true" data-c="instagram">Instagram</button><button type="button" class="chip" data-c="whatsapp">WhatsApp</button><button type="button" class="chip" data-c="linkedin">LinkedIn</button><button type="button" class="chip" data-c="palestra">Palestra</button></div></fieldset>
-  <div class="cx" style="margin-top:18px">
-    <div class="link" id="url"></div>
-    <button class="btn" data-aviso="Na versão final, o link será copiado aqui.">Copiar link</button>
-    <button class="btn b2" data-aviso="Na versão final, o WhatsApp abre com a mensagem pronta.">Enviar pelo WhatsApp</button>
-    <div class="qr" role="img" aria-label="QR code que abre a página de cadastro do protótipo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="#562F82" d="M0 0.5h7m2 0h2m1 0h3m1 0h5m1 0h2m2 0h7M0 1.5h1m5 0h1m3 0h2m1 0h5m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h2m1 0h3m2 0h5m3 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h4m3 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h3m1 0h1m1 0h3m3 0h2m4 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m2 0h1m2 0h1m5 0h1m1 0h1M0 8.5h1m1 0h5m2 0h2m2 0h3m1 0h2m3 0h2m2 0h5M1 9.5h1m2 0h2m2 0h1m2 0h1m4 0h1m1 0h4m1 0h1m2 0h2m1 0h4M0 10.5h3m3 0h1m1 0h1m1 0h1m4 0h1m2 0h1m1 0h2m2 0h2m2 0h1m1 0h2M0 11.5h1m1 0h2m7 0h2m1 0h1m4 0h1m1 0h3m4 0h4M0 12.5h4m2 0h1m1 0h2m5 0h1m2 0h1m2 0h1m1 0h3m1 0h3m2 0h1M1 13.5h1m1 0h1m3 0h1m1 0h1m2 0h1m1 0h4m2 0h1m1 0h2m2 0h1m3 0h3M2 14.5h6m9 0h1m1 0h1m1 0h2m1 0h3m3 0h2M0 15.5h2m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h4m1 0h5m1 0h2M1 16.5h2m1 0h1m1 0h4m2 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1M1 17.5h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2m1 0h2m1 0h2m1 0h1M1 18.5h4m1 0h1m3 0h2m3 0h1m1 0h1m4 0h1m1 0h1m2 0h2m1 0h2M3 19.5h1m3 0h6m2 0h1m1 0h4m3 0h2m1 0h4M1 20.5h3m1 0h3m2 0h2m1 0h1m1 0h2m2 0h4m2 0h1m1 0h3m1 0h1M0 21.5h2m2 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1M0 22.5h1m1 0h2m1 0h5m1 0h8m1 0h3m1 0h1m3 0h2m1 0h1M0 23.5h1m1 0h1m1 0h1m3 0h2m5 0h1m2 0h1m2 0h2m2 0h1m1 0h1m2 0h1M0 24.5h1m1 0h5m1 0h1m2 0h1m3 0h3m4 0h1m1 0h5m2 0h2M8 25.5h2m4 0h1m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h3M0 26.5h7m2 0h3m2 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2M0 27.5h1m5 0h1m1 0h1m1 0h1m2 0h2m1 0h1m4 0h4m3 0h5M0 28.5h1m1 0h3m1 0h1m1 0h2m1 0h4m3 0h1m2 0h1m2 0h6m1 0h2M0 29.5h1m1 0h3m1 0h1m1 0h4m1 0h4m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1M0 30.5h1m1 0h3m1 0h1m1 0h1m4 0h2m2 0h3m2 0h1m1 0h4m1 0h1M0 31.5h1m5 0h1m3 0h3m3 0h1m1 0h4m1 0h1m4 0h3M0 32.5h7m1 0h1m2 0h1m1 0h2m2 0h3m2 0h6m3 0h1"/></svg></div>
-    <p style="text-align:center;font-size:15px;color:var(--sua)">QR code para o telão no fim da palestra</p>
+  <div class="hero"><p class="olho">Link de cadastro</p><h1 tabindex="-1">Um convite para cada lugar</h1><p class="sub">Assim você descobre o que traz mais gente para a sua plateia.</p></div>
+  <div class="grade g2">
+    <div class="cx"><h2>Seu link</h2><fieldset><legend>Onde você vai divulgar?</legend><div class="chips" data-um id="canais"><button type="button" class="chip" aria-pressed="true" data-c="instagram">Instagram</button><button type="button" class="chip" data-c="whatsapp">WhatsApp</button><button type="button" class="chip" data-c="linkedin">LinkedIn</button><button type="button" class="chip" data-c="palestra">Palestra</button></div></fieldset><div class="link" id="url"></div>
+      <button class="btn" data-aviso="Na versão final, o link será copiado aqui.">Copiar link</button><button class="btn b2" data-aviso="Na versão final, o WhatsApp abre com a mensagem pronta.">Enviar pelo WhatsApp</button><a class="btn b2" href="#cadastro">Ver o que a pessoa vê</a></div>
+    <div class="col">
+      <div class="cx"><h2>De onde vieram</h2><p class="num" style="margin-top:12px">31<span>contatos pelo link</span></p><div class="bl"><div><span>Instagram</span><span>14</span></div><div class="bar "><i style="width:100%"></i></div></div><div class="bl"><div><span>Palestra</span><span>9</span></div><div class="bar "><i style="width:64%"></i></div></div><div class="bl"><div><span>WhatsApp</span><span>5</span></div><div class="bar "><i style="width:36%"></i></div></div><div class="bl"><div><span>LinkedIn</span><span>3</span></div><div class="bar "><i style="width:21%"></i></div></div></div>
+      <div class="cx" style="text-align:center"><div class="qr" role="img" aria-label="QR code que abre a página de cadastro do protótipo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="#562F82" d="M0 0.5h7m2 0h2m1 0h3m1 0h5m1 0h2m2 0h7M0 1.5h1m5 0h1m3 0h2m1 0h5m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h2m1 0h3m2 0h5m3 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h4m3 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h3m1 0h1m1 0h3m3 0h2m4 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m2 0h1m2 0h1m5 0h1m1 0h1M0 8.5h1m1 0h5m2 0h2m2 0h3m1 0h2m3 0h2m2 0h5M1 9.5h1m2 0h2m2 0h1m2 0h1m4 0h1m1 0h4m1 0h1m2 0h2m1 0h4M0 10.5h3m3 0h1m1 0h1m1 0h1m4 0h1m2 0h1m1 0h2m2 0h2m2 0h1m1 0h2M0 11.5h1m1 0h2m7 0h2m1 0h1m4 0h1m1 0h3m4 0h4M0 12.5h4m2 0h1m1 0h2m5 0h1m2 0h1m2 0h1m1 0h3m1 0h3m2 0h1M1 13.5h1m1 0h1m3 0h1m1 0h1m2 0h1m1 0h4m2 0h1m1 0h2m2 0h1m3 0h3M2 14.5h6m9 0h1m1 0h1m1 0h2m1 0h3m3 0h2M0 15.5h2m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h4m1 0h5m1 0h2M1 16.5h2m1 0h1m1 0h4m2 0h1m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1M1 17.5h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2m1 0h2m1 0h2m1 0h1M1 18.5h4m1 0h1m3 0h2m3 0h1m1 0h1m4 0h1m1 0h1m2 0h2m1 0h2M3 19.5h1m3 0h6m2 0h1m1 0h4m3 0h2m1 0h4M1 20.5h3m1 0h3m2 0h2m1 0h1m1 0h2m2 0h4m2 0h1m1 0h3m1 0h1M0 21.5h2m2 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1M0 22.5h1m1 0h2m1 0h5m1 0h8m1 0h3m1 0h1m3 0h2m1 0h1M0 23.5h1m1 0h1m1 0h1m3 0h2m5 0h1m2 0h1m2 0h2m2 0h1m1 0h1m2 0h1M0 24.5h1m1 0h5m1 0h1m2 0h1m3 0h3m4 0h1m1 0h5m2 0h2M8 25.5h2m4 0h1m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h3M0 26.5h7m2 0h3m2 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2M0 27.5h1m5 0h1m1 0h1m1 0h1m2 0h2m1 0h1m4 0h4m3 0h5M0 28.5h1m1 0h3m1 0h1m1 0h2m1 0h4m3 0h1m2 0h1m2 0h6m1 0h2M0 29.5h1m1 0h3m1 0h1m1 0h4m1 0h4m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1M0 30.5h1m1 0h3m1 0h1m1 0h1m4 0h2m2 0h3m2 0h1m1 0h4m1 0h1M0 31.5h1m5 0h1m3 0h3m3 0h1m1 0h4m1 0h1m4 0h3M0 32.5h7m1 0h1m2 0h1m1 0h2m2 0h3m2 0h6m3 0h1"/></svg></div><h2>QR code para o telão</h2><p class="sub">Mostre no fim da palestra.</p></div>
+    </div>
   </div>
-  <a class="btn b2" href="#cadastro">Ver o que a pessoa vê</a>
 </section>
 
 <section id="cadastro">
-  <a class="volta" href="#link">← Voltar</a>
-  <p style="font-weight:700;color:var(--pri)">Presença Plena</p>
-  <h1 tabindex="-1" style="margin-top:6px">Vamos continuar essa conversa?</h1>
-  <p class="sub">Deixe seu contato e conte o que você quer desenvolver na sua comunicação.</p>
-  <form id="fcad" novalidate>
+  <div class="hero"><p class="olho">Presença Plena</p><h1 tabindex="-1">Vamos continuar essa conversa?</h1><p class="sub">Deixe seu contato e conte o que você quer desenvolver na sua comunicação.</p></div>
+  <div class="cx meio"><form id="fcad" novalidate>
     <label class="c">Seu nome<input name="nome" autocomplete="off"></label>
     <label class="c">Seu e-mail<input name="email" type="email" autocomplete="off"></label>
     <label class="c">WhatsApp (opcional)<input name="zap" inputmode="tel" autocomplete="off"></label>
@@ -118,55 +122,53 @@ fieldset{border:0;padding:0;margin-top:18px}legend{font-weight:600;font-size:16p
     <p class="erro" role="alert" hidden></p>
     <button class="btn">Enviar meu contato</button>
   </form>
-  <div id="obrigado" hidden><div class="cx" style="margin-top:20px"><h2 style="margin-top:0" tabindex="-1">Recebido!</h2><p>É esta mensagem que a pessoa vê. Ela já estaria na sua base, com a origem e os temas anotados.</p></div><a class="btn" href="#inicio">Voltar ao início</a></div>
+    <div id="obrigado" hidden><h2 tabindex="-1">Seu lugar está guardado!</h2><p class="sub" style="margin-top:6px">É isto que a pessoa vê. Ela já estaria na sua plateia, com a origem e os temas anotados.</p><a class="btn" href="#inicio">Voltar ao início</a></div></div>
+  <p class="meio" style="text-align:center"><a class="mais" style="margin:0" href="#link">Voltar para o link</a></p>
 </section>
 
 <section id="cliente">
-  <a class="volta" href="#inicio">← Voltar</a>
-  <p style="font-weight:700;color:var(--pri)">Assim seu cliente vê</p>
-  <h1 tabindex="-1" style="margin-top:6px">Olá, Marina!</h1>
-  <p class="sub">Mentoria de comunicação · encontro 3 de 6</p>
-  <div class="abas" role="tablist" aria-label="Área do Cliente"><button role="tab" id="t1" aria-controls="a1" aria-selected="true">Jornada</button><button role="tab" id="t2" aria-controls="a2" aria-selected="false">Materiais</button><button role="tab" id="t3" aria-controls="a3" aria-selected="false">Evolução</button></div>
-  <div id="a1" role="tabpanel" aria-labelledby="t1" style="margin-top:16px"><div class="cx">
-    <div class="passo"><i>✓</i><span><b>Palestra Presença em Pauta</b><small>Você esteve lá</small></span></div>
-    <div class="passo"><i>✓</i><span><b>Curso de oratória</b><small>Concluído</small></span></div>
-    <div class="passo hj"><i>3</i><span><b>Mentoria individual</b><small>Você está aqui: 3 de 6 encontros</small></span></div>
-    <div class="passo dp" style="padding-bottom:0"><i></i><span><b>Encontro de encerramento</b><small>Sua apresentação final</small></span></div>
-  </div></div>
-  <div id="a2" role="tabpanel" aria-labelledby="t2" style="margin-top:16px" hidden><div class="cx">
-    <div class="mat"><span><b>Roteiro da apresentação</b><small>PDF · mentoria</small></span><button data-aviso="Na versão final, o PDF abre aqui.">Abrir</button></div>
-    <div class="mat"><span><b>Exercício de respiração</b><small>Vídeo · curso de oratória</small></span><button data-aviso="Na versão final, o vídeo toca aqui.">Assistir</button></div>
-    <div class="mat"><span><b>Slides da palestra</b><small>PDF · Presença em Pauta</small></span><button data-aviso="Na versão final, os slides abrem aqui.">Abrir</button></div>
-  </div></div>
-  <div id="a3" role="tabpanel" aria-labelledby="t3" style="margin-top:16px" hidden><div class="cx">
-    <div class="med"><div><span>Clareza da mensagem</span><span>4 de 5</span></div><div class="bar"><i style="width:80%"></i></div></div>
-    <div class="med"><div><span>Presença e postura</span><span>3 de 5</span></div><div class="bar"><i style="width:60%"></i></div></div>
-    <div class="med"><div><span>Escuta</span><span>4 de 5</span></div><div class="bar"><i style="width:80%"></i></div></div>
-  </div><div class="fala">Para o próximo encontro: grave 2 minutos da sua abertura e observe as pausas.<small>Recado da Fernanda (exemplo)</small></div></div>
-  <p class="sub" style="font-size:15px">Cada cliente vê só o que é dele. Quem libera o acesso e os materiais é você.</p>
+  <div class="hero"><p class="olho">Área do Cliente</p><h1 tabindex="-1">Olá, Marina! Você já fez 3 dos 6 encontros</h1><p class="sub">Mentoria de comunicação com Fernanda Paim</p><div class="lua" id="luacli" style="max-width:420px"></div></div>
+  <div class="grade g2">
+    <div class="col">
+      <div class="cx"><h2>Sua evolução</h2><p class="sub">Comparada ao primeiro encontro</p><div class="bl"><div><span>Clareza da mensagem</span><span>2 → 4 de 5</span></div><div class="bar "><i style="width:80%"></i></div></div><div class="bl"><div><span>Presença e postura</span><span>2 → 3 de 5</span></div><div class="bar "><i style="width:60%"></i></div></div><div class="bl"><div><span>Escuta</span><span>3 → 4 de 5</span></div><div class="bar "><i style="width:80%"></i></div></div></div>
+      <div class="cx"><h2>Seus materiais</h2><div style="margin-top:8px"><div class="li"><span><b>Roteiro da apresentação</b><small>PDF · mentoria</small></span><button data-aviso="Na versão final, o PDF abre aqui.">Abrir</button></div><div class="li"><span><b>Exercício de respiração</b><small>Vídeo · curso de oratória</small></span><button data-aviso="Na versão final, o vídeo toca aqui.">Assistir</button></div><div class="li"><span><b>Slides da palestra</b><small>PDF · Presença em Pauta</small></span><button data-aviso="Na versão final, os slides abrem aqui.">Abrir</button></div></div></div>
+    </div>
+    <div class="cx"><h2>Sua jornada</h2><div style="margin-top:8px"><div class="li"><span><b>Palestra Presença em Pauta</b><small>Você esteve lá</small></span><i>Feito</i></div><div class="li"><span><b>Curso de oratória</b><small>Concluído</small></span><i>Feito</i></div><div class="li"><span><b>Mentoria individual</b><small>3 de 6 encontros</small></span><i class="a">Agora</i></div></div></div>
+  </div>
+  <div class="roxo"><p class="olho">Recado da Fernanda (exemplo)</p><h2>Para o próximo encontro</h2><p class="t">Grave 2 minutos da sua abertura e observe as pausas.</p></div>
+  <p class="sub" style="font-size:14px;margin-top:16px">Fernanda, cada cliente vê só o que é dele. Quem libera o acesso e os materiais é você.</p>
 </section>
 
 <section id="opiniao">
-  <a class="volta" href="#inicio">← Voltar</a>
-  <h1 tabindex="-1">O que você achou?</h1>
-  <p class="sub">Responda só o que quiser. No fim, o WhatsApp abre com tudo pronto para enviar.</p>
-  <form id="fop">
+  <div class="hero"><p class="olho">Sua vez</p><h1 tabindex="-1">O que você achou?</h1><p class="sub">Responda só o que quiser. No fim, o WhatsApp abre com tudo pronto para enviar.</p></div>
+  <div class="cx meio"><form id="fop">
     <fieldset><legend>O que você usaria primeiro?</legend><div class="chips" data-um id="prim"><button type="button" class="chip">Novo contato</button><button type="button" class="chip">Link de cadastro</button><button type="button" class="chip">Área do Cliente</button></div></fieldset>
     <label class="c">Que materiais você colocaria na Área do Cliente?<textarea name="mat"></textarea></label>
     <label class="c">Como você acompanha a evolução de um cliente hoje?<textarea name="evo"></textarea></label>
     <label class="c">Espaço livre: do que mais você precisa na sua rotina?<textarea name="liv"></textarea></label>
     <p class="erro" role="alert" hidden></p>
     <button class="btn">Enviar pelo WhatsApp</button>
-  </form>
+  </form></div>
 </section>
 </main>
+<footer>Protótipo: pessoas e números fictícios, nada é salvo.</footer>
 <div id="aviso" role="status"></div>
 <script>
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 let tempo;function avisar(t){const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(tempo);tempo=setTimeout(()=>a.classList.remove('on'),3200)}
-function rota(foco){const id=location.hash.slice(1),s=$$('section'),v=s.find(x=>x.id===id)||s[0];s.forEach(x=>x.classList.toggle('on',x===v));
+function rota(foco){const id=location.hash.slice(1),s=$$('section'),v=s.find(x=>x.id===id)||s[0];s.forEach(x=>x.classList.toggle('on',x===v));$$('nav a').forEach(a=>{const on=a.hash==='#'+(v.id==='cadastro'?'link':v.id);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(v.id==='cadastro'){$('#fcad').hidden=false;$('#obrigado').hidden=true}
  $('#aviso').classList.remove('on');scrollTo(0,0);if(foco)$('h1',v).focus({preventScroll:true})}
+
+function lua(total,cor){const F=Math.min(14,Math.max(2,Math.round(Math.sqrt(total/3.4)))),r0=.38,R=Array.from({length:F},(_,i)=>r0+(1-r0)*(i+.5)/F),so=R.reduce((a,b)=>a+b),q=R.map(r=>Math.max(1,Math.round(total*r/so)));q[F-1]+=total-q.reduce((a,b)=>a+b);
+ const A=[];R.forEach((r,i)=>{for(let k=0;k<q[i];k++){const t=Math.PI-Math.PI*(k+.5)/q[i];A.push([r*Math.cos(t),-r*Math.sin(t),t])}});A.sort((a,b)=>b[2]-a[2]);const raio=Math.min(.045,(1-r0)/F*.36),p=Math.min(14,1400/total);
+ return desenho(A,raio,cor,p)}
+function desenho(A,raio,cor,p){return '<svg viewBox="-1.08 -1.08 2.16 1.2" aria-hidden="true">'+A.map((a,i)=>{const c=cor(i),v=c[0]==='o',f=v?c.slice(1):c;return `<circle cx="${a[0].toFixed(4)}" cy="${a[1].toFixed(4)}" r="${raio}" style="fill:${v?'none':f};stroke:${v?f:'none'};stroke-width:${v?raio*.3:0};animation-delay:${Math.round(i*p)}ms"/>`}).join('')+'<rect x="-.26" y=".03" width=".52" height=".05" rx=".025" fill="currentColor" opacity=".18"/></svg>'}
+const PRI='var(--pri)',DES='var(--des)',SEC='var(--sec)',VAZ='o#a8a29e';
+$('[data-lua]').innerHTML=lua(64,i=>i<34?PRI:i<50?DES:SEC);
+$$('[data-mini]').forEach(e=>{const m=e.dataset.mini;e.innerHTML=lua(20,i=>m==='1'?(i<13?PRI:i===13?DES:VAZ):m==='2'?(i<10?PRI:DES):(i<14?PRI:SEC));e.querySelectorAll('circle').forEach(c=>c.style.animation='none')});
+let novos=0;function luaNovo(){$('#luanovo').innerHTML=lua(64,i=>i<54?PRI:i<54+novos?DES:VAZ)}luaNovo();
+$('#luacli').innerHTML=desenho(Array.from({length:6},(_,k)=>{const t=Math.PI-Math.PI*(k+.5)/6;return[.8*Math.cos(t),-.8*Math.sin(t)]}),.13,i=>i<3?PRI:i===3?'o#c2482a':VAZ,90);
 addEventListener('hashchange',()=>rota(true));rota(false);
 $$('.chip').forEach(c=>{if(!c.hasAttribute('aria-pressed'))c.setAttribute('aria-pressed','false');c.onclick=()=>{const g=c.parentNode,on=c.getAttribute('aria-pressed')==='true';
  if('um' in g.dataset){$$('.chip',g).forEach(x=>x.setAttribute('aria-pressed',x===c))}
@@ -178,12 +180,11 @@ $$('[data-aviso]').forEach(b=>b.onclick=()=>avisar(b.dataset.aviso));
 function erro(f,t){const e=$('.erro',f);e.textContent=t||'';e.hidden=!t;return !!t}
 $('#fnovo').onsubmit=e=>{e.preventDefault();const f=e.target,n=f.nome.value.trim(),z=f.zap.value.trim(),m=f.email.value.trim();
  if(erro(f,!n?'Escreva o nome da pessoa.':!z&&!m?'Informe o WhatsApp ou o e-mail.':m&&!f.email.checkValidity()?'Confira o e-mail.':''))return;
- const o=marcado($('.chips',f)),d=document.createElement('div');d.className='mat';const s=document.createElement('span'),b=document.createElement('b'),k=document.createElement('small');
- b.textContent=n;k.textContent=[z||m,o&&o.textContent,f.news.checked&&'aceitou a newsletter'].filter(Boolean).join(' · ');s.append(b,k);d.append(s);$('#salvos .cx').prepend(d);$('#salvos').hidden=false;
- f.reset();$$('.chip',f).forEach(c=>c.setAttribute('aria-pressed','false'));avisar(n+' entrou na sua plateia.')};
+ const o=marcado($('.chips',f)),d=document.createElement('div');d.className='li';const s=document.createElement('span'),b=document.createElement('b'),k=document.createElement('small');
+ b.textContent=n;k.textContent=[z||m,o&&o.textContent,f.news.checked&&'aceitou a newsletter'].filter(Boolean).join(' · ');s.append(b,k);d.append(s);$('#lista').prepend(d);novos=Math.min(10,novos+1);luaNovo();$('#tnovo').textContent=n+' já tem lugar na sua plateia';
+ f.reset();$$('.chip',f).forEach(c=>c.setAttribute('aria-pressed','false'));avisar(n+' entrou na sua plateia.');$('#novo').scrollIntoView()};
 $('#fcad').onsubmit=e=>{e.preventDefault();const f=e.target;if(erro(f,!f.nome.value.trim()?'Escreva seu nome.':!f.email.value.trim()||!f.email.checkValidity()?'Confira seu e-mail.':''))return;
  f.reset();$$('.chip',f).forEach(c=>c.setAttribute('aria-pressed','false'));f.hidden=true;$('#obrigado').hidden=false;$('#obrigado h2').focus();scrollTo(0,0)};
-const abas=$$('[role=tab]');abas.forEach(t=>t.onclick=()=>abas.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);$('#'+x.getAttribute('aria-controls')).hidden=!on}));
 $('#fop').onsubmit=e=>{e.preventDefault();const f=e.target,p=marcado($('#prim')),l=[['Usaria primeiro',p&&p.textContent],['Materiais',f.mat.value.trim()],['Evolução hoje',f.evo.value.trim()],['Preciso também de',f.liv.value.trim()]].filter(x=>x[1]);
  if(erro(f,l.length?'':'Responda pelo menos uma pergunta.'))return;
  location.href='https://wa.me/?text='+encodeURIComponent('Minha opinião sobre a Plateia:\n\n'+l.map(x=>'*'+x[0]+':* '+x[1]).join('\n\n'))};
